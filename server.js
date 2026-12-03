@@ -3,7 +3,7 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
-const { fetchAllTextes: fetchTextesFromSource } = require('./lib/textes');
+const { fetchAllTextes: fetchTextesFromSource, trouverParSlug } = require('./lib/textes');
 // Charger .env.local en priorité, puis .env
 require('dotenv').config({ path: '.env.local' });
 require('dotenv').config(); // .env en fallback
@@ -236,7 +236,7 @@ const server = http.createServer(async (req, res) => {
 
       // Fallback : recherche par slug
       const textes = await fetchAllTextes();
-      const texte = textes.find(t => t.slug === slug);
+      const texte = trouverParSlug(textes, slug);
       if (texte) {
         res.writeHead(200);
         res.end(JSON.stringify(texte));

@@ -1,4 +1,4 @@
-const { fetchAllTextes } = require('../../lib/textes');
+const { fetchAllTextes, trouverParSlug } = require('../../lib/textes');
 
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
       return;
     }
     const textes = await fetchAllTextes();
-    const texte = textes.find(t => t.slug === slug);
+    const texte = trouverParSlug(textes, slug);
     if (texte) {
       res.status(200).json(texte);
     } else {
