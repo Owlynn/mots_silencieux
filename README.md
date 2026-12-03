@@ -2,7 +2,7 @@
 
 🌐 **Site en ligne :** [https://mots-silencieux.vercel.app/](https://mots-silencieux.vercel.app/)
 
-Site simple en HTML/JS pour afficher des textes récupérés depuis Notion.
+Site simple en HTML/JS pour afficher des textes récupérés depuis Supabase (table `jay_textes`, seuls les textes tagués « Publiable » sont lisibles grâce à la RLS).
 
 ## Installation
 
@@ -21,10 +21,10 @@ npm start
 
 ## Configuration
 
-Créez un fichier `.env.local` avec vos identifiants Notion (voir `.env.example` pour un exemple complet) :
+Créez un fichier `.env.local` avec vos identifiants Supabase (voir `.env.example` pour un exemple complet) :
 ```
-NOTION_TOKEN=votre_token
-NOTION_DATABASE_ID=votre_database_id
+SUPABASE_URL=https://vealcfjzwnsouydqtdnd.supabase.co
+SUPABASE_ANON_KEY=votre_cle_publishable
 ```
 
 ### Variables d'environnement optionnelles
@@ -33,7 +33,7 @@ NOTION_DATABASE_ID=votre_database_id
 - `ALLOWED_IMAGE_DOMAINS` : Liste des domaines autorisés pour le proxy d'images (optionnel)
 - `PORT` : Port du serveur (défaut: 3001)
 
-Si Notion n'est pas configuré, les données de test dans `lib/fixtures.json` seront utilisées.
+Si Supabase n'est pas configuré, les données de test dans `lib/fixtures.json` seront utilisées.
 
 ## Sécurité
 
