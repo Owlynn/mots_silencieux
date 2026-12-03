@@ -73,7 +73,7 @@ function creerCarte(texte, imagesPromises, cache = false) {
     const titleEscaped = escapeHtml(texte.title);
     
     if (texte.image) {
-        const imageUrl = `/api/image/${encodeURIComponent(texte.image)}`;
+        const imageUrl = imageOptimisee(texte.image, 640);
         
         // Éviter de charger la même image plusieurs fois
         const imageKey = imageUrl;

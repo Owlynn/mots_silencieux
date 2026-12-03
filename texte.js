@@ -70,7 +70,7 @@ async function chargerTexte() {
         // Charger l'image en arrière-plan si elle existe
         // (le navigateur la mettra en cache et l'affichera dès qu'elle sera prête)
         if (texte.image) {
-            const imageSrc = `/api/image/${encodeURIComponent(texte.image)}`;
+            const imageSrc = imageOptimisee(texte.image, largeurEcran());
             const img = new Image();
             img.src = imageSrc;
             // L'image se chargera automatiquement et sera affichée dès qu'elle est prête
@@ -138,7 +138,7 @@ function afficherTexte(texte) {
     
     // Configurer le hero avec l'image en background
     if (texte.image) {
-        const imageSrc = `/api/image/${encodeURIComponent(texte.image)}`;
+        const imageSrc = imageOptimisee(texte.image, largeurEcran());
         elements.heroSection.style.backgroundImage = `url('${imageSrc}')`;
         elements.heroSection.style.backgroundSize = 'cover';
         elements.heroSection.style.backgroundPosition = 'center';
